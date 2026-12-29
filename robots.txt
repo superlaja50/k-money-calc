@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://superlaja50.github.io/k-money-calc/sitemap.xml

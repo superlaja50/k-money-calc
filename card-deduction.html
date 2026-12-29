@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 귀속 연말정산 신용카드 소득공제 계산기 — 체크·전통시장·대중교통·자녀 한도 | 넥스트머니</title>
+<meta name="description" content="2026년 귀속 연말정산 신용카드 등 소득공제 계산기. 총급여 25% 초과분에 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 문화체육 30%를 적용하고 자녀 수별 기본한도(최대 400만 원)와 추가공제 한도를 계산합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://superlaja50.github.io/k-money-calc/card-deduction.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="넥스트머니 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026년 귀속 연말정산 카드 소득공제 계산기">
+<meta property="og:description" content="총급여와 결제 수단별 사용액으로 2026년 귀속 카드 소득공제액과 예상 절세액을 바로 계산합니다.">
+<meta property="og:url" content="https://superlaja50.github.io/k-money-calc/card-deduction.html">
+<meta property="og:image" content="https://superlaja50.github.io/k-money-calc/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026년 귀속 연말정산 카드 소득공제 계산기">
+<meta name="twitter:description" content="신용 15%·체크 30%·전통시장·대중교통 40%·문화체육 30%, 자녀 수별 한도까지 한 번에 계산합니다.">
+<meta name="twitter:image" content="https://superlaja50.github.io/k-money-calc/assets/og-cover.png">
+<meta name="theme-color" content="#16423C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- 애드센스 승인 후 <head>에 아래 스크립트를 삽입하세요 (현재는 주석만 — 가짜 광고 코드 없음)
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696994556093837" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026년 귀속 연말정산 카드 소득공제 시뮬레이터",
+      "url": "https://superlaja50.github.io/k-money-calc/card-deduction.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "총급여와 결제 수단별 사용액으로 2026년 귀속 신용카드 등 소득공제액과 예상 절세액을 계산하는 무료 계산기."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 귀속에도 대중교통 40% 공제가 되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "네. 대중교통 40% 우대공제는 2027년 1월 1일 이후 사용분부터 폐지되며, 2026년 12월 31일까지 사용한 금액에는 종전 규정이 적용됩니다. 따라서 2027년 1~2월에 하는 2026년 귀속 연말정산에서는 대중교통 사용분에 40% 공제율이 그대로 적용됩니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "체크카드와 신용카드 중 무엇을 쓰는 게 유리한가요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "소득공제만 보면 체크카드·현금영수증(30%)이 신용카드(15%)보다 두 배 유리합니다. 다만 총급여의 25%(최저사용금액)를 넘지 못하면 공제가 시작되지 않으므로, 연간 사용액이 25%를 넘긴 뒤에는 체크카드로 결제하는 편이 소득공제에 유리합니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "자녀가 있으면 한도가 얼마나 늘어나나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "2026년 1월 1일 이후 사용분부터 기본공제 대상 자녀가 1명이면 기본한도가 50만 원(총급여 7천만 원 초과자는 25만 원), 2명 이상이면 100만 원(총급여 7천만 원 초과자는 50만 원) 늘어납니다. 총급여 7천만 원 이하자는 자녀 2명 이상일 때 기본한도가 최대 400만 원입니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "문화체육 사용분에는 무엇이 포함되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "도서·신문 구입, 공연 관람, 박물관·미술관·영화관람료, 2025년 7월 1일 이후 지출한 수영장·체력단련장 시설이용료가 포함됩니다. 2026년 귀속에는 총급여 7천만 원 이하자에게만 30% 공제율이 적용됩니다."}
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://superlaja50.github.io/k-money-calc/"},
+        {"@type": "ListItem", "position": 2, "name": "카드 소득공제", "item": "https://superlaja50.github.io/k-money-calc/card-deduction.html"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="card-deduction">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html" aria-label="넥스트머니 계산기 홈"><span class="brand-mark" aria-hidden="true">N</span><span>넥스트머니 <em>계산기</em></span></a>
+    <nav class="site-nav" aria-label="계산기 메뉴">
+      <a href="./car-tax.html">자동차세 연납</a>
+      <a href="./card-deduction.html" aria-current="page">카드 소득공제</a>
+      <a href="./savings-tax.html">예·적금 세후이자</a>
+      <a href="./pension-isa.html">ISA·연금·IRP</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol><li><a href="./index.html">홈</a></li><li>카드 소득공제 시뮬레이터</li></ol>
+    </nav>
+    <div class="page-head">
+      <p class="eyebrow">2026년 귀속 · 2027년 1~2월 연말정산</p>
+      <h1>2026년 귀속 연말정산 카드 소득공제 시뮬레이터</h1>
+      <p class="lead">총급여와 결제 수단별 사용액을 넣으면 2026년 귀속 연말정산에서 받을 신용카드 등 소득공제액과 예상 절세액을 계산합니다. 2026년부터는 자녀 수에 따라 기본한도가 최대 400만 원까지 늘어났습니다.</p>
+      <p class="meta-line">기준일 2026년 12월 29일 · 근거 조세특례제한법 제126조의2(2026.1.1 시행 개정) · 국세청 연말정산 종합 안내</p>
+    </div>
+  </div>
+
+  <!-- [애드센스 슬롯 위치: 상단 — 승인 후 아래 코드를 주석 해제하고 data-ad-slot 값만 교체
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5696994556093837" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  ] -->
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="card-form-title">
+        <h2 id="card-form-title">2026년 사용액 입력</h2>
+        <form id="cardForm" autocomplete="off" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="salary">총급여 (만원)</label>
+              <div class="input-unit"><input type="number" id="salary" value="5000" min="0" max="100000" step="10" inputmode="numeric"><span class="unit">만원</span></div>
+              <span class="hint">비과세 소득을 제외한 근로소득 총급여</span>
+            </div>
+            <div class="field">
+              <label for="children">기본공제 대상 자녀 수</label>
+              <select id="children">
+                <option value="0" selected>없음</option>
+                <option value="1">1명</option>
+                <option value="2">2명 이상</option>
+              </select>
+              <span class="hint">기본한도 +50만 원(초과 구간 25만·최대 100만)</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="credit">신용카드 사용액 (만원)</label>
+            <div class="input-unit"><input type="number" id="credit" value="2400" min="0" max="1000000" step="1" inputmode="numeric"><span class="unit">만원</span></div>
+            <span class="hint">아래 전통시장·대중교통·문화체육 항목에 적은 금액은 빼고 입력하세요. 해외 사용분은 제외됩니다.</span>
+          </div>
+          <div class="field">
+            <label for="check">체크카드·직불카드·현금영수증 사용액 (만원)</label>
+            <div class="input-unit"><input type="number" id="check" value="600" min="0" max="1000000" step="1" inputmode="numeric"><span class="unit">만원</span></div>
+            <span class="hint">아래 전통시장·대중교통·문화체육 항목에 적은 금액은 빼고 입력하세요.</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="market">전통시장 사용액 (만원)</label>
+              <div class="input-unit"><input type="number" id="market" value="60" min="0" max="1000000" step="1" inputmode="numeric"><span class="unit">만원</span></div>
+              <span class="hint">공제율 40%</span>
+            </div>
+            <div class="field">
+              <label for="transit">대중교통 사용액 (만원)</label>
+              <div class="input-unit"><input type="number" id="transit" value="60" min="0" max="1000000" step="1" inputmode="numeric"><span class="unit">만원</span></div>
+              <span class="hint">2026년 사용분까지 40%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="culture">문화체육 사용액 (만원)</label>
+            <div class="input-unit"><input type="number" id="culture" value="30" min="0" max="1000000" step="1" inputmode="numeric"><span class="unit">만원</span></div>
+            <span class="hint">도서·신문·공연·영화·박물관·미술관·수영장·체력단련장. 총급여 7천만 원 이하만 30%, 초과자는 신용카드 15%로 합산됩니다.</span>
+          </div>
+          <div class="field">
+            <label for="taxRate">절세 효과 추정용 한계세율</label>
+            <select id="taxRate">
+              <option value="16.5" selected>16.5% — 총급여 5,500만 원 이하</option>
+              <option value="26.4">26.4% — 과세표준 1,400만~5,000만 원</option>
+              <option value="35.2">35.2% — 과세표준 5,000만~8,800만 원</option>
+              <option value="38.5">38.5% — 과세표준 8,800만~1.5억 원</option>
+              <option value="41.8">41.8% — 과세표준 1.5억~3억 원</option>
+            </select>
+            <span class="hint">소득공제 1만 원당 줄어드는 소득세·지방소득세를 추정하는 값입니다. 실제 환급액은 결정세액에 따라 달라집니다.</span>
+          </div>
+        </form>
+      </section>
+
+      <aside class="result" aria-live="polite" aria-labelledby="card-result-title">
+        <p class="kicker" id="card-result-title">2026년 귀속 최종 소득공제액</p>
+        <p class="big" id="cardDeduction">–</p>
+        <p class="sub">예상 절세액 <strong id="cardSaving">–</strong> <span style="opacity:.8">(한계세율 <span id="cardRateLabel">16.5%</span> 기준)</span></p>
+        <hr class="result-divider">
+        <dl class="kv">
+          <div><dt>최저사용금액 (총급여 25%)</dt><dd id="cardMinUse">–</dd></div>
+          <div><dt>카드 등 총 사용액</dt><dd id="cardTotalUse">–</dd></div>
+          <div><dt>기본한도 (자녀 <span id="cardChildLabel">없음</span>)</dt><dd id="cardBaseCap">–</dd></div>
+          <div><dt>기본공제액</dt><dd id="cardBaseDed">–</dd></div>
+          <div class="hl"><dt>추가공제액</dt><dd id="cardExtraDed">–</dd></div>
+        </dl>
+        <p class="result-note" id="cardStatus">–</p>
+        <p class="result-note">추정치이며, 실제 연말정산 결과는 국세청 간소화 자료와 결정세액에 따라 달라집니다.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="card-breakdown-title">
+    <div class="wrap">
+      <h2 class="sec-title" id="card-breakdown-title">소득공제 계산 내역</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>계산식</th><th>금액</th></tr></thead>
+          <tbody>
+            <tr><td>① 신용카드 사용분 × 15%</td><td>세전 공제액</td><td id="bdA">–</td></tr>
+            <tr><td>② 체크·현금영수증 × 30%</td><td>세전 공제액</td><td id="bdB">–</td></tr>
+            <tr><td>③ 문화체육 × 30%</td><td>총급여 7천만 원 이하만</td><td id="bdD">–</td></tr>
+            <tr><td>④ 전통시장·대중교통 × 40%</td><td>세전 공제액</td><td id="bdC">–</td></tr>
+            <tr><td>①~④ 합계</td><td>공제율 적용 전 금액</td><td id="cardGross">–</td></tr>
+            <tr><td>⑥ 최저사용금액 차감</td><td>총급여 25% × 15%부터 차감</td><td id="cardThreshold">–</td></tr>
+            <tr><td>공제 가능 금액</td><td>합계 − 최저사용금액 차감</td><td id="cardAvailable">–</td></tr>
+            <tr><td>기본공제액</td><td>min(공제 가능 금액, 기본한도 <span id="cardBaseCapRow"></span>)</td><td id="cardBaseDedRow">–</td></tr>
+            <tr><td>추가공제 대상 (전통시장·대중교통·문화체육 공제액)</td><td>추가 한도 적용 전</td><td id="cardExtraSource">–</td></tr>
+            <tr><td>추가공제 한도</td><td>총급여 7천만 원 이하 300만·초과 200만 원</td><td id="cardExtraCap">–</td></tr>
+            <tr class="total"><td>최종 추가공제액</td><td>min(기본한도 초과액, 추가공제 대상, 추가한도)</td><td id="cardExtraDedRow">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note" id="bdNote">–</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2 class="sec-title">계산 기준 안내</h2>
+      <h3>1. 공제 구조 — 총급여의 25%를 넘는 금액부터</h3>
+      <p>신용카드·체크카드·직불카드·선불카드·현금영수증으로 2026년 1월 1일부터 12월 31일까지 사용한 금액(국외 사용분 제외)의 합계가 총급여액의 25%(최저사용금액)를 넘으면, 넘는 부분에 결제 수단·대상별 공제율을 곱해 근로소득금액에서 공제합니다. 최저사용금액은 공제율이 낮은 신용카드(15%) 구간부터 차감되도록 법에 정해져 있습니다.</p>
+      <div class="table-wrap narrow">
+        <table>
+          <thead><tr><th>구분</th><th>2026년 귀속 공제율</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드</td><td>15%</td><td>기본 공제율</td></tr>
+            <tr><td>체크·직불·선불카드, 현금영수증</td><td>30%</td><td>—</td></tr>
+            <tr><td>전통시장</td><td>40%</td><td>신용·체크·현금영수증 모두</td></tr>
+            <tr><td>대중교통</td><td>40%</td><td>2026년 사용분까지 유지</td></tr>
+            <tr><td>문화체육 (도서·신문·공연·영화·박물관·미술관·수영장·체력단련장)</td><td>30%</td><td>총급여 7천만 원 이하만</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. 2026년부터 달라진 한도 — 자녀 수에 따라 최대 400만 원</h3>
+      <div class="table-wrap narrow">
+        <table>
+          <thead><tr><th>구분</th><th>총급여 7천만 원 이하</th><th>총급여 7천만 원 초과</th></tr></thead>
+          <tbody>
+            <tr><td>기본한도 (자녀 없음)</td><td>300만 원</td><td>250만 원</td></tr>
+            <tr><td>자녀 1명</td><td>350만 원</td><td>275만 원</td></tr>
+            <tr><td>자녀 2명 이상</td><td>400만 원</td><td>300만 원</td></tr>
+            <tr><td>추가공제 한도 (전통시장·대중교통·문화체육)</td><td>300만 원</td><td>200만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>기본한도를 초과하는 공제 가능 금액이 있으면, 그 초과액과 전통시장·대중교통·문화체육 공제액의 합계 중 작은 금액을 추가로 공제합니다(추가공제 한도 300만 원 또는 200만 원). 이 계산기는 이 산식을 그대로 적용합니다.</p>
+
+      <h3>3. 2026년 귀속 예시 — 국세청 안내 사례</h3>
+      <p>총급여 6,800만 원, 신용카드 3,200만 원(대중교통 200만 원 포함), 현금영수증 800만 원(전통시장 300만 원 포함), 체크카드 300만 원(문화체육 100만 원 포함)을 쓴 경우입니다. 이 계산기 입력칸에는 겹치지 않게 나눠 <strong>신용 3,000만·체크·현금 700만·전통시장 300만·대중교통 200만·문화체육 100만 원</strong>을 넣으면 됩니다.</p>
+      <ul>
+        <li>공제 가능 금액: 635만 원 (신용 450만 + 체크·현금 210만 + 전통시장 120만 + 대중교통 80만 + 문화체육 30만 − 최저사용금액 차감 255만)</li>
+        <li>자녀 없음: 300만 + 추가공제 230만 = <strong>530만 원</strong></li>
+        <li>자녀 1명: 350만 + 추가공제 230만 = <strong>580만 원</strong></li>
+        <li>자녀 2명 이상: 400만 + 추가공제 230만 = <strong>630만 원</strong></li>
+      </ul>
+
+      <div class="note"><strong>2027년 사용분부터 바뀌는 점</strong> 2027년 1월 1일 이후 사용분부터는 대중교통 40% 우대공제가 폐지되어 신용카드 15%, 체크카드·현금영수증 30%의 기본공제율로만 계산됩니다. 추가공제 한도도 300만→200만 원(총급여 7천만 원 이하), 200만→100만 원(초과)으로 줄고, 문화체육 30% 공제는 총급여 7천만 원 이하 제한이 사라져 모든 근로자에게 적용됩니다(조세특례제한법 개정, 법률 제22152호, 2026.12.22 공포·2027.1.1 시행). 2026년 귀속 연말정산에는 종전 규정(대중교통 40%)이 적용됩니다.</div>
+
+      <h3>4. 연말정산 전에 챙길 점</h3>
+      <ul>
+        <li>2026년 귀속 사용분은 2026년 12월 31일 승인분까지입니다. 청구일이 아니라 결제 승인일 기준입니다.</li>
+        <li>총급여의 25%를 아직 못 채웠다면 남은 금액만큼 사용해야 공제가 시작됩니다.</li>
+        <li>25%를 넘긴 뒤에는 공제율이 두 배인 체크카드·현금영수증(30%)으로 결제하는 편이 소득공제에 유리합니다.</li>
+        <li>2026년 귀속 연말정산 간소화 서비스는 2027년 1월 15일 개통 예정입니다.</li>
+        <li>자동차 구입(중고차는 구입금액의 10%만 포함), 관리비·공과금·보험료·상품권 등은 공제 대상에서 빠질 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>2026년 귀속에도 대중교통 40% 공제가 되나요?</summary>
+          <div class="answer">
+            <p>네. 대중교통 40% 우대공제는 2027년 1월 1일 이후 사용분부터 폐지되며, 2026년 12월 31일까지 사용한 금액에는 종전 규정이 적용됩니다. 따라서 2027년 1~2월에 하는 2026년 귀속 연말정산에서는 대중교통 사용분에 40% 공제율이 그대로 적용됩니다.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>체크카드와 신용카드 중 무엇을 쓰는 게 유리한가요?</summary>
+          <div class="answer">
+            <p>소득공제만 보면 체크카드·현금영수증(30%)이 신용카드(15%)보다 두 배 유리합니다. 다만 총급여의 25%(최저사용금액)를 넘지 못하면 공제가 시작되지 않으므로, 연간 사용액이 25%를 넘긴 뒤에는 체크카드로 결제하는 편이 소득공제에 유리합니다.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>자녀가 있으면 한도가 얼마나 늘어나나요?</summary>
+          <div class="answer">
+            <p>2026년 1월 1일 이후 사용분부터 기본공제 대상 자녀가 1명이면 기본한도가 50만 원(총급여 7천만 원 초과자는 25만 원), 2명 이상이면 100만 원(총급여 7천만 원 초과자는 50만 원) 늘어납니다. 총급여 7천만 원 이하자는 자녀 2명 이상일 때 기본한도가 최대 400만 원입니다.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>문화체육 사용분에는 무엇이 포함되나요?</summary>
+          <div class="answer">
+            <p>도서·신문 구입, 공연 관람, 박물관·미술관·영화관람료, 2025년 7월 1일 이후 지출한 수영장·체력단련장 시설이용료가 포함됩니다. 2026년 귀속에는 총급여 7천만 원 이하자에게만 30% 공제율이 적용됩니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">공식 출처</h2>
+      <ul class="sources">
+        <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">국가법령정보센터 — 조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)</a></li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&amp;mi=2304" target="_blank" rel="noopener">국세청 — 연말정산 종합 안내 (소비자 소득공제)</a></li>
+        <li><a href="https://nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&amp;mi=2201&amp;nttSn=1356780" target="_blank" rel="noopener">국세청 보도자료 — 연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요 (2026.12.16)</a></li>
+        <li><a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=8b171d91c7cf3ca781488bd62ab8201d" target="_blank" rel="noopener">국세청 — 2026 간소화 서비스 연말정산신고안내 (원천징수의무자용)</a></li>
+        <li><a href="https://www.seoul.co.kr/news/plan/taxtech/2026/12/28/20261228500158" target="_blank" rel="noopener">서울신문 — 버스·지하철 40% 소득공제 사라진다 (2026.12.28)</a></li>
+        <li><a href="https://www.senmoney.co.kr/news/articleView.html?idxno=39874" target="_blank" rel="noopener">센머니 — 대중교통 40% 우대공제 2027년 폐지·문화비 전 계층 확대 (2026.12.26)</a></li>
+      </ul>
+      <p class="table-note">확인일 2026-12-29. 법령 개정과 국세청 최종 안내는 달라질 수 있으니 신고 전 국세청 자료를 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">다른 계산기도 보기</h2>
+      <div class="related">
+        <a href="./car-tax.html"><strong>2027 자동차세 연납</strong><span>1월 연납 4.58% · 시기별 비교</span></a>
+        <a href="./savings-tax.html"><strong>예·적금 세후 이자</strong><span>일반 15.4% · 세금우대 9.5% · 비과세</span></a>
+        <a href="./pension-isa.html"><strong>ISA·연금저축·IRP</strong><span>세액공제 900만 · ISA 전환 300만</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- [애드센스 슬롯 위치: 하단 — 승인 후 아래 코드를 주석 해제하고 data-ad-slot 값만 교체
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5696994556093837" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+] -->
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">넥스트머니 계산기</div>
+        <div>공식 법령·기관 자료 기준 생활금융 계산기 · 서버비 0원 정적 사이트</div>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="./car-tax.html">자동차세 연납</a>
+        <a href="./card-deduction.html">카드 소득공제</a>
+        <a href="./savings-tax.html">예·적금 세후이자</a>
+        <a href="./pension-isa.html">ISA·연금·IRP</a>
+        <a href="./about.html">소개</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <p class="footer-note">이 사이트의 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 세법·지방세 조례·금융회사 약관은 변경될 수 있으므로 실제 신고·납부·가입 전에 국세청, 관할 지방자치단체, 금융회사의 최신 안내를 확인하세요. 이 사이트는 투자 권유나 세무 대리를 제공하지 않습니다.<br>© 2026 넥스트머니 계산기</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예금·적금 세후 이자 계산기 — 일반과세 15.4%·세금우대 9.5%·비과세 비교 | 넥스트머니</title>
+<meta name="description" content="예금·적금 세후 이자(실수령액) 계산기. 원금 또는 월 납입액, 연 이율, 기간을 넣으면 일반과세 15.4%, 세금우대 9.5%, 비과세 0% 기준 세전 이자·세금·세후 이자·만기 수령액을 한 번에 비교합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://superlaja50.github.io/k-money-calc/savings-tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="넥스트머니 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="예금·적금 세후 이자 계산기 — 일반 15.4%·세금우대 9.5%·비과세">
+<meta property="og:description" content="세전 금리만 보고 고르지 마세요. 세후 이자와 만기 수령액을 과세 유형별로 비교합니다.">
+<meta property="og:url" content="https://superlaja50.github.io/k-money-calc/savings-tax.html">
+<meta property="og:image" content="https://superlaja50.github.io/k-money-calc/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="예금·적금 세후 이자 계산기">
+<meta name="twitter:description" content="일반과세 15.4%, 세금우대 9.5%, 비과세 0% 기준 세후 이자와 만기 수령액을 비교합니다.">
+<meta name="twitter:image" content="https://superlaja50.github.io/k-money-calc/assets/og-cover.png">
+<meta name="theme-color" content="#16423C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- 애드센스 승인 후 <head>에 아래 스크립트를 삽입하세요 (현재는 주석만 — 가짜 광고 코드 없음)
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696994556093837" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "예금·적금 세후 이자 계산기",
+      "url": "https://superlaja50.github.io/k-money-calc/savings-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "일반과세 15.4%·세금우대 9.5%·비과세 0% 기준으로 예금·적금의 세전 이자, 세금, 세후 이자, 만기 수령액을 계산하는 무료 계산기."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "일반과세 15.4%는 어떻게 나온 세율인가요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "이자소득세 14%와 지방소득세 1.4%를 합친 세율입니다. 세금은 원금이 아니라 이자에만 붙습니다. 세금우대는 소득세 9%와 농어촌특별세 0.5%를 합친 9.5%, 비과세종합저축 등 비과세 상품은 0%입니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "예금은 단리, 적금은 왜 이자가 적게 나오나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "적금은 매달 나눠 납입하므로 첫 달에 넣은 돈만 12개월치 이자가 붙고 마지막 달에 넣은 돈은 1개월치만 붙습니다. 그래서 월 50만 원씩 12개월, 연 3.5% 적금의 단리 이자는 113,750원으로, 같은 600만 원을 1년 예금(연 3.5%)에 넣었을 때의 21만 원과 차이가 납니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "비과세종합저축은 누가 가입할 수 있나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "만 65세 이상, 장애인, 독립유공자와 그 유족, 국가유공 상이자, 기초생활수급자, 고엽제후유의증 환자, 5·18 민주화운동 부상자 등이 대상입니다. 전 금융기관 합산 원금 5,000만 원까지 이자소득이 비과세됩니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "만기 전에 해지하면 어떻게 되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "약정 금리 대신 낮은 중도해지금리가 적용되어 이자가 크게 줄어듭니다. 비과세·세금우대 혜택을 받던 상품은 중도해지 시 받은 세제 혜택이 추징될 수 있으니 약관을 확인하세요."}
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://superlaja50.github.io/k-money-calc/"},
+        {"@type": "ListItem", "position": 2, "name": "예·적금 세후이자", "item": "https://superlaja50.github.io/k-money-calc/savings-tax.html"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="savings-tax">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html" aria-label="넥스트머니 계산기 홈"><span class="brand-mark" aria-hidden="true">N</span><span>넥스트머니 <em>계산기</em></span></a>
+    <nav class="site-nav" aria-label="계산기 메뉴">
+      <a href="./car-tax.html">자동차세 연납</a>
+      <a href="./card-deduction.html">카드 소득공제</a>
+      <a href="./savings-tax.html" aria-current="page">예·적금 세후이자</a>
+      <a href="./pension-isa.html">ISA·연금·IRP</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치">
+      <ol><li><a href="./index.html">홈</a></li><li>예금·적금 세후 이자 계산기</li></ol>
+    </nav>
+    <div class="page-head">
+      <p class="eyebrow">예금 · 적금 · 세후 이자</p>
+      <h1>예금·적금 세후 이자(실수령액) 계산기</h1>
+      <p class="lead">세전 금리만 보고 고르면 손해입니다. 원금·금리·기간을 넣으면 일반과세 15.4%, 세금우대 9.5%, 비과세 0% 기준 세후 이자와 만기 수령액을 한 번에 비교합니다.</p>
+      <p class="meta-line">기준일 2026년 12월 29일 · 근거 소득세법 제129조 · 조세특례제한법 제88조의2 · 금융감독원 금융상품한눈에</p>
+    </div>
+  </div>
+
+  <!-- [애드센스 슬롯 위치: 상단 — 승인 후 아래 코드를 주석 해제하고 data-ad-slot 값만 교체
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5696994556093837" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  ] -->
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="savings-form-title">
+        <h2 id="savings-form-title">상품 조건 입력</h2>
+        <form id="savingsForm" autocomplete="off" novalidate>
+          <div class="field">
+            <span class="label">상품 유형</span>
+            <div class="seg" role="radiogroup" aria-label="상품 유형">
+              <label class="chip"><input type="radio" name="saveKind" value="deposit" checked><span>예금 (거치식)</span></label>
+              <label class="chip"><input type="radio" name="saveKind" value="saving"><span>적금 (매월 납입)</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">과세 유형</span>
+            <div class="seg" role="radiogroup" aria-label="과세 유형">
+              <label class="chip"><input type="radio" name="saveTax" value="15.4" checked><span>일반과세 15.4%</span></label>
+              <label class="chip"><input type="radio" name="saveTax" value="9.5"><span>세금우대 9.5%</span></label>
+              <label class="chip"><input type="radio" name="saveTax" value="0"><span>비과세 0%</span></label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="saveAmount"><span id="amountLabel">예치 원금</span> (만원)</label>
+              <div class="input-unit"><input type="number" id="saveAmount" value="1000" min="0" max="1000000" step="10" inputmode="numeric"><span class="unit">만원</span></div>
+              <span class="hint" id="amountHint">한 번에 맡기는 목돈</span>
+            </div>
+            <div class="field">
+              <label for="saveRate">연 이율 (%)</label>
+              <div class="input-unit"><input type="number" id="saveRate" value="3.0" min="0" max="100" step="0.01" inputmode="decimal"><span class="unit">%</span></div>
+              <span class="hint">세전 표시 금리</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="saveMonths">기간 (개월)</label>
+              <div class="input-unit"><input type="number" id="saveMonths" value="12" min="1" max="600" step="1" inputmode="numeric"><span class="unit">개월</span></div>
+              <span class="hint">12개월 = 1년</span>
+            </div>
+            <div class="field">
+              <label for="saveCompound">이자 방식</label>
+              <select id="saveCompound">
+                <option value="simple" selected>단리 (일반 정기예적금)</option>
+                <option value="compound">월복리</option>
+              </select>
+              <span class="hint">적금은 매월 초 납입 가정</span>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="result" aria-live="polite" aria-labelledby="savings-result-title">
+        <p class="kicker" id="savings-result-title">세후 이자</p>
+        <p class="big" id="savAfter">–</p>
+        <p class="sub">만기 수령액 <strong id="savMaturity">–</strong> · 기간 <span id="savMonthsLabel">–</span></p>
+        <hr class="result-divider">
+        <dl class="kv">
+          <div><dt>납입 원금 합계</dt><dd id="savPrincipal">–</dd></div>
+          <div><dt>세전 이자</dt><dd id="savInterest">–</dd></div>
+          <div><dt>세금 (<span id="savTaxRate">–</span>)</dt><dd id="savTax">–</dd></div>
+          <div class="hl"><dt>세후 연환산 수익률</dt><dd id="savEff">–</dd></div>
+        </dl>
+        <p class="result-note">이자와 세금은 원 단위로 절사했습니다. 금융회사의 실제 계산은 일수(365일) 기준·상품 약관에 따라 몇 원~수십 원 차이가 날 수 있습니다.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="sav-table-title">
+    <div class="wrap">
+      <h2 class="sec-title" id="sav-table-title">과세 유형별 비교 — 같은 조건에서 세후 이자</h2>
+      <div class="table-wrap narrow">
+        <table>
+          <thead><tr><th>과세 유형</th><th>세금</th><th>세후 이자</th><th>만기 수령액</th></tr></thead>
+          <tbody id="savRows"><tr><td colspan="4">조건을 입력하면 계산됩니다.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-note">일반과세 15.4% = 소득세 14% + 지방소득세 1.4%. 세금우대 9.5%는 세법상 우대 요건을 충족하는 일부 상품(조합 예탁금 등)에 적용되며, 가입 요건·한도는 상품마다 다릅니다. 비과세 0%는 비과세종합저축 등 해당 상품에만 적용됩니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2 class="sec-title">계산 기준 안내</h2>
+      <h3>1. 이자에 붙는 세금</h3>
+      <ul>
+        <li><strong>일반과세 15.4%</strong> — 이자소득세 14% + 지방소득세 1.4%. 대부분의 예·적금에 적용됩니다.</li>
+        <li><strong>세금우대 9.5%</strong> — 소득세 9% + 농어촌특별세 0.5%. 세금우대종합저축(신규 가입 종료)이나 조합 예탁금 등 요건을 갖춘 상품에 적용됩니다.</li>
+        <li><strong>비과세 0%</strong> — 비과세종합저축(65세 이상·장애인·기초생활수급자 등, 전 금융기관 합산 원금 5,000만 원 한도) 등.</li>
+      </ul>
+      <p>세금은 원금이 아니라 이자에만 붙습니다. 예를 들어 1,000만 원을 연 3.0% 1년 단리 예금에 넣으면 세전 이자 300,000원, 일반과세 세금 46,200원, 세후 이자 253,800원, 만기 수령액 10,253,800원입니다. 같은 조건의 비과세 상품이면 세후 이자 300,000원으로 46,200원 차이가 납니다.</p>
+
+      <h3>2. 단리·월복리·적금 계산식</h3>
+      <ul>
+        <li><strong>예금 단리</strong> = 원금 × 연이율 × 개월 ÷ 12</li>
+        <li><strong>예금 월복리</strong> = 원금 × ((1 + 연이율 ÷ 12)<sup>개월</sup> − 1)</li>
+        <li><strong>적금 단리</strong> = 월 납입액 × (연이율 ÷ 12) × 개월 × (개월 + 1) ÷ 2 &nbsp;→ 첫 달 납입액에 개월 수만큼, 마지막 달 납입액에 1개월만큼 이자가 붙는 구조입니다.</li>
+        <li><strong>적금 월복리</strong> = 매월 납입액을 남은 기간 동안 월복리로 굴린 이자의 합</li>
+      </ul>
+      <p>적금 예시: 월 50만 원씩 12개월, 연 3.5% 단리 → 세전 이자 113,750원, 일반과세 세금 17,517원, 세후 이자 96,233원, 만기 수령액 6,096,233원입니다. 같은 600만 원을 연 3.5% 1년 예금에 넣으면 세전 이자가 210,000원이므로, 적금은 같은 금리라도 이자가 절반 수준이라는 점을 기억하세요.</p>
+
+      <h3>3. 실제 수령액과 차이가 나는 이유</h3>
+      <p>은행은 보통 1년을 365일로 보고 실제 예치 일수만큼 이자를 계산하며, 세금은 10원 미만을 절사하는 방식 등 상품 약관에 따른 절차가 있습니다. 이 계산기는 월 단위 단순 계산과 원 단위 절사로 추정하므로 실제 금액과 몇 원~수십 원 차이가 날 수 있습니다. 정확한 금액은 가입 전 상품설명서와 만기 시 지급 내역을 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>일반과세 15.4%는 어떻게 나온 세율인가요?</summary>
+          <div class="answer">
+            <p>이자소득세 14%와 지방소득세 1.4%를 합친 세율입니다. 세금은 원금이 아니라 이자에만 붙습니다. 세금우대는 소득세 9%와 농어촌특별세 0.5%를 합친 9.5%, 비과세종합저축 등 비과세 상품은 0%입니다.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>예금은 단리, 적금은 왜 이자가 적게 나오나요?</summary>
+          <div class="answer">
+            <p>적금은 매달 나눠 납입하므로 첫 달에 넣은 돈만 12개월치 이자가 붙고 마지막 달에 넣은 돈은 1개월치만 붙습니다. 그래서 월 50만 원씩 12개월, 연 3.5% 적금의 단리 이자는 113,750원으로, 같은 600만 원을 1년 예금(연 3.5%)에 넣었을 때의 21만 원과 차이가 납니다.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>비과세종합저축은 누가 가입할 수 있나요?</summary>
+          <div class="answer">
+            <p>만 65세 이상, 장애인, 독립유공자와 그 유족, 국가유공 상이자, 기초생활수급자, 고엽제후유의증 환자, 5·18 민주화운동 부상자 등이 대상입니다. 전 금융기관 합산 원금 5,000만 원까지 이자소득이 비과세됩니다.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>만기 전에 해지하면 어떻게 되나요?</summary>
+          <div class="answer">
+            <p>약정 금리 대신 낮은 중도해지금리가 적용되어 이자가 크게 줄어듭니다. 비과세·세금우대 혜택을 받던 상품은 중도해지 시 받은 세제 혜택이 추징될 수 있으니 약관을 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">공식 출처</h2>
+      <ul class="sources">
+        <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제129조(원천징수세율: 이자소득 14%)</a></li>
+        <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">국가법령정보센터 — 조세특례제한법 제88조의2(비과세종합저축)</a></li>
+        <li><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">국가법령정보센터 — 지방세법(개인지방소득세 10%)</a></li>
+        <li><a href="https://finlife.fss.or.kr/finlife/main/contents.do?menuNo=700060" target="_blank" rel="noopener">금융감독원 금융상품한눈에 — 절세금융상품 (ISA·연금저축·비과세종합저축)</a></li>
+        <li><a href="https://fine.fss.or.kr/main/prc/dp/sub/dp005.jsp?menuNo=900238" target="_blank" rel="noopener">금융감독원 — 비과세 종합저축 가입요건 안내</a></li>
+        <li><a href="https://smart.kdb.co.kr/mp/MHBMMN00N01.act" target="_blank" rel="noopener">KDB산업은행 금융계산기 — 일반 15.4%·세금우대 9.5%·비과세 0% 안내</a></li>
+      </ul>
+      <p class="table-note">확인일 2026-12-29. 세율과 비과세 요건은 세법 개정에 따라 달라질 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">다른 계산기도 보기</h2>
+      <div class="related">
+        <a href="./car-tax.html"><strong>2027 자동차세 연납</strong><span>1월 연납 4.58% · 시기별 비교</span></a>
+        <a href="./card-deduction.html"><strong>연말정산 카드 소득공제</strong><span>2026년 귀속 · 자녀 수별 한도</span></a>
+        <a href="./pension-isa.html"><strong>ISA·연금저축·IRP</strong><span>세액공제 900만 · ISA 전환 300만</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- [애드센스 슬롯 위치: 하단 — 승인 후 아래 코드를 주석 해제하고 data-ad-slot 값만 교체
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5696994556093837" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+] -->
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">넥스트머니 계산기</div>
+        <div>공식 법령·기관 자료 기준 생활금융 계산기 · 서버비 0원 정적 사이트</div>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="./car-tax.html">자동차세 연납</a>
+        <a href="./card-deduction.html">카드 소득공제</a>
+        <a href="./savings-tax.html">예·적금 세후이자</a>
+        <a href="./pension-isa.html">ISA·연금·IRP</a>
+        <a href="./about.html">소개</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <p class="footer-note">이 사이트의 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 세법·지방세 조례·금융회사 약관은 변경될 수 있으므로 실제 신고·납부·가입 전에 국세청, 관할 지방자치단체, 금융회사의 최신 안내를 확인하세요. 이 사이트는 투자 권유나 세무 대리를 제공하지 않습니다.<br>© 2026 넥스트머니 계산기</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
