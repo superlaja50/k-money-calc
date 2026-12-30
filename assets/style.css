@@ -110,6 +110,8 @@ input[type="number"]:focus, input[type="text"]:focus, select:focus { outline: 3p
 .input-unit { position: relative; }
 .input-unit input { padding-right: 46px; text-align: right; font-variant-numeric: tabular-nums; }
 .input-unit .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--muted); pointer-events: none; }
+input[type="range"] { width: 100%; height: 24px; margin: 6px 0 0; accent-color: var(--green); cursor: pointer; }
+.quick-chips { margin-top: 2px; }
 
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; display: inline-flex; }
@@ -146,6 +148,8 @@ input[type="number"]:focus, input[type="text"]:focus, select:focus { outline: 3p
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 .table-wrap table { min-width: 560px; }
+.table-wrap table.wrap-cells td, .table-wrap table.wrap-cells th { white-space: normal; }
+.table-wrap table.wrap-cells td.nw, .table-wrap table.wrap-cells th.nw { white-space: nowrap; }
 .table-wrap.narrow table { min-width: 420px; }
 th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 th:first-child, td:first-child { text-align: left; }
@@ -198,8 +202,18 @@ details.faq .answer p:last-child { margin-bottom: 0; }
 .guide-list span { font-size: 13px; color: var(--muted); }
 .guide-list .guide-blog { color: var(--green-600); font-weight: 600; font-size: 13px; }
 
+/* ── 제휴 슬롯 A · 예약 광고 슬롯 B ───── */
+.aff-slot { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; padding: 10px 14px; margin: 14px 0 0; color: var(--ink); font-size: 14px; line-height: 1.55; }
+.aff-slot p { margin: 0; }
+.aff-slot .aff-disclosure { font-size: 15px; font-weight: 600; color: var(--green-800); margin: 0 0 2px; }
+.aff-slot a { color: var(--green); font-weight: 700; text-underline-offset: 2px; }
+.aff-slot .aff-sub { color: var(--muted); font-size: 13.5px; }
+.ad-slot-reserved { height: 0; margin: 0; padding: 0; }
+
 /* ── 관련 계산기 · 푸터 ───────────────── */
 .related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 0; }
+.related.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool-grid .tool-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .related a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: inherit; }
 .related a:hover { border-color: var(--gold); }
 .related strong { display: block; font-size: 15px; color: var(--green-800); }
@@ -217,7 +231,7 @@ details.faq .answer p:last-child { margin-bottom: 0; }
   .calc-layout { grid-template-columns: minmax(0, 1fr); }
   .result { position: static; }
   .feature-grid { grid-template-columns: minmax(0, 1fr); }
-  .related { grid-template-columns: minmax(0, 1fr); }
+  .related, .related.four { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .tool-grid { grid-template-columns: minmax(0, 1fr); }
