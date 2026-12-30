@@ -190,6 +190,14 @@ details.faq .answer { padding: 0 0 14px; color: #33423E; font-size: 14.5px; }
 details.faq .answer p { margin: 0 0 8px; }
 details.faq .answer p:last-child { margin-bottom: 0; }
 
+/* ── 관련 심층 가이드 (넥스트머니 블로그) ─ */
+.guide-list { display: grid; gap: 10px; margin: 12px 0 0; max-width: 860px; }
+.guide-list a { display: block; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 13px 16px; text-decoration: none; color: inherit; }
+.guide-list a:hover { border-color: var(--gold); border-left-color: var(--gold); }
+.guide-list strong { display: block; font-size: 15px; color: var(--green-800); line-height: 1.45; }
+.guide-list span { font-size: 13px; color: var(--muted); }
+.guide-list .guide-blog { color: var(--green-600); font-weight: 600; font-size: 13px; }
+
 /* ── 관련 계산기 · 푸터 ───────────────── */
 .related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 0; }
 .related a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: inherit; }

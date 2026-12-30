@@ -14,7 +14,7 @@
 | `savings-tax.html` | 예금·적금 세후 이자 계산기 (일반 15.4%·세금우대 9.5%·비과세 0%) | 소득세법 제129조, 조세특례제한법 제88조의2 |
 | `pension-isa.html` | ISA·연금저축·IRP 세액공제 비교 (900만 + ISA 전환 300만) | 소득세법 제59조의3, 조세특례제한법 제91조의18 |
 
-기준일: 2026-12-29. `about.html`, `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `ads.txt`, `.nojekyll` 포함.
+기준일: 2026-12-30. 각 계산기 하단에 **관련 심층 가이드 — 넥스트머니 블로그**(`sososohan-laja.blogspot.com`) 섹션으로 시즌 금융 글 5편+ISA 비교 글을 교차 연결합니다. `about.html`, `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `ads.txt`, `.nojekyll` 포함.
 
 ## 구조
 
@@ -31,6 +31,13 @@ ads.txt                    google.com, pub-5696994556093837, DIRECT, f08c47fec09
 .nojekyll                 Jekyll 처리 비활성화
 assets/style.css           공용 스타일 (딥그린 #16423C · 크림 #F7F5EE · 골드 #C49A45)
 assets/app.js              계산 로직 4종 (브라우저 전용, 서버 전송 없음)
+
+관련 심층 가이드 링크(2026-12-30 기준, 모두 비로그인 HTTP 200 확인):
+- 자동차세 연납 → `blogspot.com/2026/12/2027_0122096154.html`
+- 카드 소득공제 → `blogspot.com/2026/12/2027_0299926279.html`, `blogspot.com/2026/12/5.html`
+- 예적금 세후이자 → `blogspot.com/2026/12/isa-vs-vs-irp-3-20262027.html`, `blogspot.com/2026/12/2026-12-31-irp.html`
+- ISA·연금·IRP → `blogspot.com/2026/12/2026-12-31-irp.html`, `blogspot.com/2026/12/isa-vs-vs-irp-3-20262027.html`
+- 허브 → 위 5편 + ISA 비교 글 + `blogspot.com/2026/12/2027-1-5.html`
 assets/favicon.svg         파비콘
 assets/og-cover.png        Open Graph 대표 이미지 (1200×630)
 preview_desktop.png        PC 캡처 (1440px)
