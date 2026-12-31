@@ -5,10 +5,11 @@
 - 라이브: https://superlaja50.github.io/k-money-calc/
 - 저장소: https://github.com/superlaja50/k-money-calc
 
-## 계산기 5종
+## 계산기 6종 + 2027 공모주 일정(정적 페이지 10장)
 
 | 페이지 | 내용 | 기준 |
 |---|---|---|
+| `tax-refund.html` | 2026년 귀속 연말정산 환급금 계산기 (결정세액 vs 간이세액표 기납부세액 — 근로소득공제·인적공제·국민연금·건강보험 특별소득공제·신용카드 소득공제·근로소득세액공제·자녀세액공제·연금계좌·보장성보험·의료비·교육비·월세·표준세액공제) | 소득세법 제47조·제50조·제51조의3·제52조·제55조·제59조~제59조의4, 조세특례제한법 제95조의2·제126조의2, 국세청 2026년 연말정산 신고안내, 소득세법 시행령 별표 2 간이세액표 |
 | `salary-2027.html` | 2027년 연봉 실수령액 계산기 (국민연금 5.0%·장기요양 0.9994%·고용보험 1.0%/0.9%·간이세액표, 2026년 대비 변동·빠른 비교표) | 국민연금법 부칙(법률 제20903호), 노인장기요양보험법 시행령(대통령령 제37003호), 고용보험법 시행령(2026.12.29 국무회의 의결), 소득세법 시행령 별표 2(2026.2.27 개정) |
 | `car-tax.html` | 2027년 자동차세 연납 할인 계산기 (1월 약 4.58%, 3·6·9월 비교) | 지방세법 제127조·제128조·제151조, 시행령 제125조 제6항 |
 | `card-deduction.html` | 2026년 귀속 연말정산 카드 소득공제 시뮬레이터 (자녀 수별 한도) | 조세특례제한법 제126조의2 (2026.1.1 시행 개정) |
@@ -18,20 +19,24 @@
 기준일: 2026-12-30. 각 계산기 하단에 **관련 심층 가이드 — 넥스트머니 블로그**(`sososohan-laja.blogspot.com`) 섹션으로 시즌 금융 글 5편+ISA 비교 글을 교차 연결합니다(`salary-2027.html`은 22호·21호). `about.html`, `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `ads.txt`, `.nojekyll` 포함.
 
 ### 수익 슬롯 (2026-12-30 장착)
-- **슬롯 A** (`data-slot="affiliate-slot-a"`, 결과 숫자 아래 1줄 카드, `rel="sponsored nofollow noopener"`, 첫 줄 `수수료가 지급됩니다` 정상 글씨 크기): `salary-2027.html`·`savings-tax.html`·`pension-isa.html` → 빗썸 초대코드 `LOVE000`, `index.html` 허브 하단 → 세시간전 추천 `D3JLYM`, `car-tax.html`·`card-deduction.html` → 기존 검증된 쿠팡파트너스 생활용품 링크 + 넥스트머니 절세 가이드(차량·생활용품 링크 수급 시 교체).
+- **슬롯 A** (`data-slot="affiliate-slot-a"`, 결과 숫자 아래 1줄 카드, `rel="sponsored nofollow noopener"`, 첫 줄 `수수료가 지급됩니다` 정상 글씨 크기): `index.html` 허브 하단 → 세시간전 추천 `D3JLYM`, `car-tax.html`·`card-deduction.html` → 기존 검증된 쿠팡파트너스 생활용품 링크 + 넥스트머니 절세 가이드. **2026-12-31: 빗썸(코인) 링크를 `salary-2027.html`(data-cpa-slot="salary-finance")·`savings-tax.html`(savings-isa-pension)·`pension-isa.html`(isa-pension)에서 제거** → `hidden` + `data-cpa-state="pending"` 중립 자리와 교체 주석만 남김(CPA 네트워크 가입·링크 발급 후 공정위 고지와 함께 교체). `tax-refund.html`은 `tax-refund-finance` 자리(pending).
 - **슬롯 B**: `<div class="ad-slot-reserved" data-ad-slot="pending-adsense" hidden></div>` — 높이 0px 예약 자리, 애드센스 승인 후 활성화.
-- **슬롯 C**: 각 계산기 하단 5종 순환 링크(`.related.four`) + 넥스트머니 심층 가이드 2편.
+- **슬롯 C**: 각 계산기 하단 6종 순환 링크(`.related`) + 넥스트머니 심층 가이드 2~6편.
 
 ## 구조
 
 ```
-index.html                 허브(5종 카드·2027년 1월 체크리스트·숫자 요약·FAQ·허브 하단 제휴 카드)
+index.html                 허브(6종 카드 + 공모주 일정 카드·2027년 1월 체크리스트·숫자 요약·FAQ·허브 하단 제휴 카드)
+tax-refund.html            2026년 귀속 연말정산 환급금 계산기 (2026-12-31 신설)
 salary-2027.html           2027년 연봉 실수령액 계산기
 car-tax.html               자동차세 연납 계산기
 card-deduction.html        2026년 귀속 카드 소득공제 시뮬레이터
 savings-tax.html           예적금 세후 이자 계산기
 pension-isa.html           ISA·연금저축·IRP 세액공제 비교
 about.html / privacy.html  소개 / 개인정보처리방침
+ipo/index.html             2027년 1~2월 공모주 청약 일정 9종목 종합 (data.json에서 자동 생성)
+ipo/<slug>.html            종목별 공모주 페이지 9장 (BNK스팩4호·제이앤티지·태석광학·이나인페이·비앤비코리아·씨아이에스케미칼·범한메카텍·피지티·바이다)
+scripts/build_ipo.py       ipo/data.json → ipo 페이지 10장 + sitemap.xml 자동 생성기
 404.html                   GitHub Pages 404
 robots.txt / sitemap.xml   검색엔진
 ads.txt                    google.com, pub-5696994556093837, DIRECT, f08c47fec0942fa0
@@ -59,7 +64,7 @@ python3 -m http.server 8000
 # http://localhost:8000/
 ```
 
-`assets/app.js`는 `document.body[data-page]` 값(`salary-2027`, `car-tax`, `card-deduction`, `savings-tax`, `pension-isa`)에 따라 해당 계산기만 초기화합니다.
+`assets/app.js`는 `document.body[data-page]` 값(`tax-refund`, `salary-2027`, `car-tax`, `card-deduction`, `savings-tax`, `pension-isa`)에 따라 해당 계산기만 초기화합니다. 근로소득 간이세액표(2026.2.27 개정)와 `withholdingTax()`는 `salary-2027`·`tax-refund`가 공용으로 씁니다.
 
 ## 광고(AdSense) 설정
 
@@ -72,3 +77,10 @@ python3 -m http.server 8000
 - 자동차세: 1월 연납 기한·공제율은 「지방세법」 제128조·시행령 제125조 제6항(현재 연 5%). 연도가 바뀌면 윤년 여부(365/366일)와 신청 기간을 다시 확인.
 - 카드 소득공제: 2026년 귀속까지 대중교통 40% 적용. **2027년 사용분부터** 대중교통 우대공제 폐지, 추가공제 한도 300→200만(7천만 이하)/200→100만(초과), 문화체육 30% 총급여 제한 폐지 → 2028년 초 정산용으로 계산식 갱신 필요.
 - 연금·ISA: 소득세법 제59조의3(600/900만·16.5%/13.2%), ISA 전환 10%·최대 300만.
+
+## 2026-12-31 W1 변경 (SEO·sitemap·공모주 pSEO)
+- 2027년 1월 고CPC 키워드 1:1 매칭: `tax-refund.html` → "연말정산 환급금"(신설) · `salary-2027.html` → "2027 연봉 실수령액" · `car-tax.html` → "자동차세 연납 할인" · `card-deduction.html` → "카드 공제 한도" · `pension-isa.html` → "연금저축 세액공제/ISA" · `savings-tax.html` → "예금·적금 세후 이자"(연중 키워드, W1 5개 키워드 밖).
+- 모든 계산기 title·meta description·H1·FAQPage JSON-LD에 해당 키워드 반영, FAQ 1건씩 추가.
+- `sitemap.xml`은 `scripts/build_ipo.py`가 생성(계산기 6종 + 허브 + `/ipo/` 10장 + about/privacy = 19 URL, lastmod 2026-12-31).
+- 공모주 데이터는 `ipo/data.json`(2026-12-31 기준 확인된 9종목만, 미확정 종목·추측 수치 없음). `python3 scripts/build_ipo.py`로 재생성.
+- 빗썸(코인) 제휴 링크 제거 → 중립 CPA 자리(`hidden`, `data-cpa-state="pending"`).
