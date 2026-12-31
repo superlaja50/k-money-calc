@@ -669,6 +669,12 @@
     var extraDed = Math.min(Math.max(available - baseCap, 0), extraSource, extraCap);
     return Math.floor(baseDed + extraDed);
   }
+  function extend(a, b) {
+    var o = {}, k;
+    for (k in a) if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k];
+    for (k in b) if (Object.prototype.hasOwnProperty.call(b, k)) o[k] = b[k];
+    return o;
+  }
   function computeTaxRefund(inp) {
     var gross = Math.max(0, Math.round(inp.gross || 0));
     var family = clampNum(Math.round(inp.family || 1), 1, 11);
@@ -700,9 +706,10 @@
     var childCredit = childTaxCredit(childN);
     var insuranceCredit = Math.floor(Math.min(Math.max(0, inp.insurance || 0), 1000000) * 0.12);
 
-    // 의료비: 총급여 3% 문턱은 일반 부양가족 의료비에서 먼저 차감, 남으면 한도 없는 항목(본인·65세 이상·6세 이하·장애인)에서 차감
-    var threshold = gross * 0.03;
-    var medGen = Math.max(0, inp.medGeneral || 0);
+    // 의료비: 총급여 3% 문턱은 일반 부양가족 의료비에서 먼저 차감, 남으면 한도 없는 항목(본인·65세 이상·6세 이하·장애인)에서 차감.
+    // 누락 서류 체커의 안경·콘택트렌즈, 보청기·장애인보장구, 산후조리원은 일반 의료비(연 700만 원 한도)에 합산합니다.
+    var threshold = inp.noThreshold ? 0 : gross * 0.03;
+    var medGen = Math.max(0, inp.medGeneral || 0) + Math.max(0, inp.medExtra || 0);
     var medSelf = Math.max(0, inp.medSelf || 0);
     var genAfter = Math.max(0, medGen - threshold);
     var restThreshold = Math.max(0, threshold - medGen);
@@ -710,11 +717,19 @@
     var medicalBase = Math.min(genAfter, 7000000) + selfAfter;
     var medicalCredit = Math.floor(medicalBase * 0.15);
 
-    // 교육비: 취학 전·초중고 1명당 300만, 대학생 1명당 900만, 본인·장애인 특수교육비 한도 없음 — 15%
-    var k12N = Math.max(0, Math.round(inp.eduK12N || 0));
-    var univN = Math.max(0, Math.round(inp.eduUnivN || 0));
-    var eduBase = Math.min(Math.max(0, inp.eduK12 || 0), 3000000 * k12N)
-                + Math.min(Math.max(0, inp.eduUniv || 0), 9000000 * univN)
+    // 교육비: 취학 전·초중고 1명당 300만(교복·체육복은 중·고 1명당 50만 한도로 이 안에 포함), 대학생 1명당 900만, 본인·장애인 특수교육비 한도 없음 — 15%
+    var uN = Math.max(0, Math.round(inp.eduUniformN || 0));
+    var aN = Math.max(0, Math.round(inp.eduAcademyN || 0));
+    var ovK12N = Math.max(0, Math.round(inp.eduOverseasK12N || 0));
+    var ovUnivN = Math.max(0, Math.round(inp.eduOverseasUnivN || 0));
+    var uniformUsed = Math.min(Math.max(0, inp.eduUniform || 0), 500000 * uN);
+    var academyUsed = Math.max(0, inp.eduAcademy || 0);
+    var ovK12Used = Math.max(0, inp.eduOverseasK12 || 0);
+    var ovUnivUsed = Math.max(0, inp.eduOverseasUniv || 0);
+    var k12N = Math.max(Math.max(0, Math.round(inp.eduK12N || 0)), uN + aN + ovK12N);
+    var univN = Math.max(Math.max(0, Math.round(inp.eduUnivN || 0)), ovUnivN);
+    var eduBase = Math.min(Math.max(0, inp.eduK12 || 0) + uniformUsed + academyUsed + ovK12Used, 3000000 * k12N)
+                + Math.min(Math.max(0, inp.eduUniv || 0) + ovUnivUsed, 9000000 * univN)
                 + Math.max(0, inp.eduSelf || 0);
     var eduCredit = Math.floor(eduBase * 0.15);
 
@@ -725,19 +740,54 @@
       rentUsed = Math.min(Math.max(0, inp.rent || 0), 10000000);
       rentCredit = Math.floor(rentUsed * (gross <= 55000000 ? 0.17 : 0.15));
     }
+
+    // 기부금: 일반·특례기부금은 특별세액공제(15%, 1,000만 원 초과분 30%)로 표준세액공제와 중복 불가.
+    // 고향사랑·정치자금기부금은 별도 규정(조특법 제58조·제76조)이라 표준세액공제와 중복 가능.
+    var incomeBase = Math.max(0, gross - empDed);
+    var donAmt = Math.max(0, inp.donation || 0);
+    var donType = inp.donationType || '';
+    var giftSpecial = 0;
+    var giftOther = 0;
+    if (donAmt > 0) {
+      if (donType === 'hometown') {
+        var hUsed = Math.min(donAmt, 20000000, incomeBase);
+        var h1 = Math.min(hUsed, 100000);
+        var h2 = Math.min(Math.max(hUsed - 100000, 0), 100000);
+        var h3 = Math.max(hUsed - 200000, 0);
+        giftOther = Math.floor(h1 * 100 / 110 + h2 * 0.40 + h3 * 0.15);
+      } else if (donType === 'political') {
+        var pUsed = Math.min(donAmt, incomeBase);
+        var p1 = Math.min(pUsed, 100000);
+        var p2 = Math.min(Math.max(pUsed - 100000, 0), 29900000);
+        var p3 = Math.max(pUsed - 30000000, 0);
+        giftOther = Math.floor(p1 * 100 / 110 + p2 * 0.15 + p3 * 0.25);
+      } else if (donType === 'general' || donType === 'religion' || donType === 'special') {
+        var gRate = donType === 'religion' ? 0.10 : (donType === 'special' ? 1 : 0.30);
+        var gUsed = Math.min(donAmt, Math.floor(incomeBase * gRate));
+        giftSpecial = Math.floor(gUsed <= 10000000 ? gUsed * 0.15 : 10000000 * 0.15 + (gUsed - 10000000) * 0.30);
+      }
+    }
+
     var specialTaxCredit = insuranceCredit + medicalCredit + eduCredit + rentCredit;
 
-    // A안: 특별소득공제(건강보험료 등) + 특별세액공제(보장성·의료비·교육비) + 월세액 세액공제 적용
+    // A안: 특별소득공제(건강보험료 등) + 특별세액공제(보장성·의료비·교육비·기부금) + 월세액 세액공제 적용
     var baseA = Math.max(0, Math.floor((gross - empDed - personalDed - pensionDed - specialDed - cardDed) / 1000) * 1000);
     var sanA = Math.max(0, Math.floor(incomeTaxByBase(baseA) / 10) * 10);
-    var creditsA = Math.min(sanA, Math.floor(workTaxCredit(sanA, gross) + childCredit + pensionCredit + specialTaxCredit));
-    var detA = sanA - creditsA;
-
     // B안: 표준세액공제 13만 원 (특별소득공제·특별세액공제·월세액 세액공제 미신청)
     var baseB = Math.max(0, Math.floor((gross - empDed - personalDed - pensionDed - cardDed) / 1000) * 1000);
     var sanB = Math.max(0, Math.floor(incomeTaxByBase(baseB) / 10) * 10);
-    var creditsB = Math.min(sanB, Math.floor(workTaxCredit(sanB, gross) + childCredit + pensionCredit + 130000));
-    var detB = sanB - creditsB;
+
+    // 중소기업 취업자 소득세 감면: 산출세액 × 감면율(청년 90%·그 외 70%), 과세기간별 200만 원 한도 — 세액공제 전에 산출세액에서 감면
+    var smeRate = clampNum(inp.smeRate || 0, 0, 0.9);
+    var smeA = smeRate > 0 ? Math.min(Math.floor(sanA * smeRate), 2000000) : 0;
+    var smeB = smeRate > 0 ? Math.min(Math.floor(sanB * smeRate), 2000000) : 0;
+    var sanAfterA = Math.max(0, sanA - smeA);
+    var sanAfterB = Math.max(0, sanB - smeB);
+
+    var creditsA = Math.min(sanAfterA, Math.floor(workTaxCredit(sanA, gross) + childCredit + pensionCredit + specialTaxCredit + giftSpecial) + giftOther);
+    var detA = sanAfterA - creditsA;
+    var creditsB = Math.min(sanAfterB, Math.floor(workTaxCredit(sanB, gross) + childCredit + pensionCredit + 130000) + giftOther);
+    var detB = sanAfterB - creditsB;
 
     var useA = detA <= detB;
     var basis = useA ? 'A' : 'B';
@@ -760,17 +810,216 @@
       cardDed: cardDed, taxableBase: taxableBase, san: san,
       workCredit: workCredit, childCredit: childCredit, pensionCredit: pensionCredit,
       insuranceCredit: insuranceCredit, medicalCredit: medicalCredit, eduCredit: eduCredit,
-      rentCredit: rentCredit, specialTaxCredit: specialTaxCredit, stdCredit: stdCredit,
+      rentCredit: rentCredit, giftCredit: (useA ? giftSpecial : 0) + giftOther, giftOtherCredit: giftOther,
+      smeCredit: useA ? smeA : smeB,
+      specialTaxCredit: specialTaxCredit, stdCredit: stdCredit,
       totalCredit: totalCredit, decided: decided, monthlyWithheld: monthlyWithheld, paid: paid,
       diff: diff, local: local, total: total, basis: basis, detA: detA, detB: detB
     };
   }
+  function clampCount(v) { return Math.max(1, Math.round(v || 1)); }
+  function buildCheckerExtras(c) {
+    var gN = clampCount(c.glassN);
+    var pN = clampCount(c.births);
+    var uN = clampCount(c.uniformN);
+    var aN = clampCount(c.academyN);
+    var oN = clampCount(c.overseasN);
+    var glassUsed = c.glassOn ? Math.min(Math.max(0, c.glass || 0), 500000 * gN) : 0;
+    var hearingUsed = c.hearingOn ? Math.max(0, c.hearing || 0) : 0;
+    var postUsed = c.postpartumOn ? Math.min(Math.max(0, c.postpartum || 0), 2000000 * pN) : 0;
+    var uOn = c.uniformOn && Math.max(0, c.uniform || 0) > 0;
+    var aOn = c.academyOn && Math.max(0, c.academy || 0) > 0;
+    var oOn = c.academyOn && Math.max(0, c.overseas || 0) > 0;
+    var ex = {
+      medExtra: glassUsed + hearingUsed + postUsed,
+      eduUniform: c.uniformOn ? Math.max(0, c.uniform || 0) : 0,
+      eduUniformN: uOn ? uN : 0,
+      eduAcademy: c.academyOn ? Math.max(0, c.academy || 0) : 0,
+      eduAcademyN: aOn ? aN : 0,
+      eduOverseasK12: 0, eduOverseasK12N: 0, eduOverseasUniv: 0, eduOverseasUnivN: 0,
+      donation: c.donationOn ? Math.max(0, c.donation || 0) : 0,
+      donationType: c.donationOn ? (c.donationType || 'general') : '',
+      smeRate: c.smeOn ? (c.smeType === 'other' ? 0.70 : 0.90) : 0
+    };
+    if (oOn) {
+      if (c.overseasLevel === 'univ') { ex.eduOverseasUniv = Math.max(0, c.overseas || 0); ex.eduOverseasUnivN = oN; }
+      else { ex.eduOverseasK12 = Math.max(0, c.overseas || 0); ex.eduOverseasK12N = oN; }
+    }
+    return ex;
+  }
+  function marginalRateOf(base) {
+    if (base <= 14000000) return 0.06;
+    if (base <= 50000000) return 0.15;
+    if (base <= 88000000) return 0.24;
+    if (base <= 150000000) return 0.35;
+    if (base <= 300000000) return 0.38;
+    if (base <= 500000000) return 0.40;
+    if (base <= 1000000000) return 0.42;
+    return 0.45;
+  }
+  function computeMissingChecker(m, c) {
+    var gross = Math.max(0, Math.round(m.gross || 0));
+    var empDed = Math.floor(employmentIncomeDeduction(gross));
+    var incomeBase = Math.max(0, gross - empDed);
+    var items = {};
+
+    // 1) 월세 — 총급여 8,000만 원 이하, 연 1,000만 원 한도, 5,500만 원 이하 17% / 초과 15%
+    var rOn = !!c.rentOn, rAmt = Math.max(0, c.rent || 0), rUsed = 0, rCredit = 0, rNote = '';
+    if (rOn) {
+      if (rAmt <= 0) rNote = '월세액을 입력하세요';
+      else if (gross > 80000000) rNote = '총급여 8,000만 원 초과 — 대상 아님';
+      else {
+        rUsed = Math.min(rAmt, 10000000);
+        var rRate = gross <= 55000000 ? 0.17 : 0.15;
+        rCredit = Math.floor(rUsed * rRate);
+        rNote = '공제율 ' + (rRate === 0.17 ? '17%' : '15%') + ' (지방소득세 포함 ' + (rRate * 110).toFixed(1) + '%)' + (rAmt > 10000000 ? ' · 연 1,000만 원 한도 적용' : '');
+      }
+    }
+    items.rent = { on: rOn, used: rUsed, credit: rCredit, note: rNote };
+
+    // 2) 안경·콘택트렌즈 — 1명당 연 50만 원 한도, 의료비 세액공제 15%
+    var gOn = !!c.glassOn, gAmt = Math.max(0, c.glass || 0), gN = clampCount(c.glassN), gUsed = 0, gCredit = 0, gNote = '';
+    if (gOn) {
+      var gCap = 500000 * gN;
+      gUsed = Math.min(gAmt, gCap);
+      gCredit = Math.floor(gUsed * 0.15);
+      gNote = gAmt <= 0 ? '구입비를 입력하세요' : ('1명당 연 50만 원 × ' + gN + '명 = ' + manwon(gCap) + ' 한도' + (gAmt > gCap ? ' · 초과분 제외' : '') + ' · 의료비 세액공제 15%');
+    }
+    items.glass = { on: gOn, used: gUsed, credit: gCredit, note: gNote };
+
+    // 3) 보청기·장애인보장구 — 별도 한도 없음(본인·65세 이상·6세 이하·장애인), 그 외 가족은 일반 의료비 700만 원 한도에 합산, 15%
+    var hOn = !!c.hearingOn, hAmt = Math.max(0, c.hearing || 0), hUsed = hOn ? hAmt : 0, hCredit = Math.floor(hUsed * 0.15);
+    items.hearing = { on: hOn, used: hUsed, credit: hCredit, note: hOn ? (hAmt <= 0 ? '구입비를 입력하세요' : '별도 한도 없음(본인·65세 이상·6세 이하·장애인) · 그 외 가족은 일반 의료비 700만 원 한도에 합산 · 15%') : '' };
+
+    // 4) 산후조리원 — 출산 1회당 200만 원 한도, 15%
+    var pOn = !!c.postpartumOn, pAmt = Math.max(0, c.postpartum || 0), pN = clampCount(c.births), pUsed = 0, pCredit = 0, pNote = '';
+    if (pOn) {
+      var pCap = 2000000 * pN;
+      pUsed = Math.min(pAmt, pCap);
+      pCredit = Math.floor(pUsed * 0.15);
+      pNote = pAmt <= 0 ? '이용료를 입력하세요' : ('출산 1회당 200만 원 × ' + pN + '회 = ' + manwon(pCap) + ' 한도' + (pAmt > pCap ? ' · 초과분 제외' : '') + ' · 15%');
+    }
+    items.postpartum = { on: pOn, used: pUsed, credit: pCredit, note: pNote };
+
+    // 5) 교복·체육복 — 중·고 1명당 연 50만 원 한도, 학생별 교육비 300만 원 한도에 포함, 15%
+    var uOn = !!c.uniformOn, uAmt = Math.max(0, c.uniform || 0), uN = clampCount(c.uniformN), uUsed = 0, uCredit = 0, uNote = '';
+    if (uOn) {
+      var uCap = 500000 * uN;
+      uUsed = Math.min(uAmt, uCap);
+      uCredit = Math.floor(uUsed * 0.15);
+      uNote = uAmt <= 0 ? '구입비를 입력하세요' : ('중·고 1명당 50만 원 × ' + uN + '명 = ' + manwon(uCap) + ' 한도' + (uAmt > uCap ? ' · 초과분 제외' : '') + ' · 학생별 교육비 300만 원 한도에 포함 · 15%');
+    }
+    items.uniform = { on: uOn, used: uUsed, credit: uCredit, note: uNote };
+
+    // 6) 취학 전·초1·2 예능·체육 학원비 / 해외 교육비 — 1명당 300만(해외 대학 900만) 한도 안에서 15%
+    var aOn = !!c.academyOn, aAmt = Math.max(0, c.academy || 0), aN = clampCount(c.academyN), oAmt = Math.max(0, c.overseas || 0), oN = clampCount(c.overseasN);
+    var aUsed = 0, aCredit = 0, aNote = '';
+    if (aOn) {
+      var aCap = 3000000 * aN;
+      var oCap = (c.overseasLevel === 'univ' ? 9000000 : 3000000) * oN;
+      aUsed = Math.min(aAmt, aCap) + Math.min(oAmt, oCap);
+      aCredit = Math.floor(aUsed * 0.15);
+      if (aAmt <= 0 && oAmt <= 0) aNote = '학원비 또는 해외 교육비를 입력하세요';
+      else {
+        aNote = [];
+        if (aAmt > 0) aNote.push('학원비 ' + aN + '명 · 1명당 300만 원 한도' + (aAmt > aCap ? ' 적용' : ''));
+        if (oAmt > 0) aNote.push('해외 교육비 ' + oN + '명 · 1명당 ' + (c.overseasLevel === 'univ' ? '900만' : '300만') + ' 원 한도' + (oAmt > oCap ? ' 적용' : ''));
+        aNote.push('교육비 세액공제 15%');
+        aNote = aNote.join(' · ');
+      }
+    }
+    items.academy = { on: aOn, used: aUsed, credit: aCredit, note: aNote };
+
+    // 7) 기부금
+    var dOn = !!c.donationOn, dAmt = Math.max(0, c.donation || 0), dType = c.donationType || 'general', dUsed = 0, dCredit = 0, dNote = '';
+    if (dOn) {
+      if (dAmt <= 0) dNote = '기부금액을 입력하세요';
+      else if (dType === 'hometown') {
+        dUsed = Math.min(dAmt, 20000000, incomeBase);
+        var h1 = Math.min(dUsed, 100000), h2 = Math.min(Math.max(dUsed - 100000, 0), 100000), h3 = Math.max(dUsed - 200000, 0);
+        dCredit = Math.floor(h1 * 100 / 110 + h2 * 0.40 + h3 * 0.15);
+        dNote = '고향사랑기부금 — 10만 원 이하 100/110 · 10만~20만 원 40% · 20만 원 초과 15% · 연 2,000만 원 한도';
+      } else if (dType === 'political') {
+        dUsed = Math.min(dAmt, incomeBase);
+        var p1 = Math.min(dUsed, 100000), p2 = Math.min(Math.max(dUsed - 100000, 0), 29900000), p3 = Math.max(dUsed - 30000000, 0);
+        dCredit = Math.floor(p1 * 100 / 110 + p2 * 0.15 + p3 * 0.25);
+        dNote = '정치자금기부금 — 10만 원 이하 100/110 · 3,000만 원 이하 15% · 3,000만 원 초과 25%';
+      } else {
+        var gRate = dType === 'religion' ? 0.10 : (dType === 'special' ? 1 : 0.30);
+        var gCap = Math.floor(incomeBase * gRate);
+        dUsed = Math.min(dAmt, gCap);
+        dCredit = Math.floor(dUsed <= 10000000 ? dUsed * 0.15 : 10000000 * 0.15 + (dUsed - 10000000) * 0.30);
+        dNote = '근로소득금액의 ' + Math.round(gRate * 100) + '% 한도(' + won(gCap) + ') · 15%' + (dUsed > 10000000 ? ' · 1,000만 원 초과분 30%' : '') + (dAmt > gCap ? ' · 한도 초과분 제외' : '');
+      }
+    }
+    items.donation = { on: dOn, used: dUsed, credit: dCredit, note: dNote };
+
+    // 8) 중소기업 취업자 소득세 감면 — 산출세액 × 90%(청년)/70%(그 외), 연 200만 원 한도
+    var sOn = !!c.smeOn;
+    var sRate = c.smeType === 'other' ? 0.70 : 0.90;
+    var sSan = 0, sCredit = 0, sNote = '';
+    if (sOn) {
+      var withoutSme = extend(extend({}, m), buildCheckerExtras(c));
+      withoutSme.smeRate = 0;
+      sSan = computeTaxRefund(withoutSme).san;
+      sCredit = Math.min(Math.floor(sSan * sRate), 2000000);
+      sNote = '산출세액 ' + won(sSan) + ' × ' + Math.round(sRate * 100) + '% · 연 200만 원 한도' + (sSan <= 0 ? ' (산출세액 없음)' : '');
+    }
+    items.sme = { on: sOn, used: sSan, credit: sCredit, note: sNote };
+
+    return { items: items, incomeBase: incomeBase };
+  }
   function initTaxRefund() {
     var form = $('#taxRefundForm');
     if (!form) return;
-
+    var mcForm = $('#missingCheckerForm');
     function val(id) { return num($('#' + id)); }
+    function isOn(id) { var el = $('#' + id); return !!(el && el.checked); }
+    function selectVal(id, dflt) { var el = $('#' + id); return el ? el.value : dflt; }
     function wonSigned(n) { return (n > 0 ? '+' : (n < 0 ? '−' : '')) + Math.round(Math.abs(n)).toLocaleString('ko-KR') + '원'; }
+
+    var trRentEl = $('#trRent'), mcRentEl = $('#mcRent'), mcRentOnEl = $('#mcRentOn');
+    var rentPrev = '';
+    function setRentPair(v, src) {
+      var s = (v === '' || v == null) ? '' : String(v);
+      if (trRentEl && trRentEl !== src && trRentEl.value !== s) trRentEl.value = s;
+      if (mcRentEl && mcRentEl !== src && mcRentEl.value !== s) mcRentEl.value = s;
+    }
+    if (trRentEl) trRentEl.addEventListener('input', function () {
+      setRentPair(trRentEl.value, trRentEl);
+      if (mcRentOnEl && num(trRentEl) > 0) mcRentOnEl.checked = true;
+      recalc();
+    });
+    if (mcRentEl) mcRentEl.addEventListener('input', function () {
+      setRentPair(mcRentEl.value, mcRentEl);
+      if (mcRentOnEl && num(mcRentEl) > 0) mcRentOnEl.checked = true;
+      recalc();
+    });
+    if (mcRentOnEl) mcRentOnEl.addEventListener('change', function () {
+      if (!mcRentOnEl.checked) {
+        rentPrev = trRentEl ? trRentEl.value : (mcRentEl ? mcRentEl.value : '');
+        setRentPair('0', null);
+      } else if (rentPrev && num(trRentEl) === 0) {
+        setRentPair(rentPrev, null);
+        rentPrev = '';
+      }
+      recalc();
+    });
+    if (mcForm) {
+      mcForm.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t && t.type === 'number') {
+          $$('input[type="checkbox"][data-auto]', mcForm).forEach(function (cb) {
+            var list = ' ' + cb.getAttribute('data-auto') + ' ';
+            if (num(t) > 0 && list.indexOf(' ' + t.id + ' ') >= 0 && !cb.checked) cb.checked = true;
+          });
+        }
+        recalc();
+      });
+      mcForm.addEventListener('change', recalc);
+    }
+
+    var ITEM_KEYS = [['rent', 'Rent'], ['glass', 'Glass'], ['hearing', 'Hearing'], ['postpartum', 'Postpartum'], ['uniform', 'Uniform'], ['academy', 'Academy'], ['donation', 'Donation'], ['sme', 'Sme']];
 
     function recalc() {
       var inp = {
@@ -796,7 +1045,30 @@
         transit: Math.max(0, val('trTransit')) * 10000,
         culture: Math.max(0, val('trCulture')) * 10000
       };
-      var r = computeTaxRefund(inp);
+      var c = {
+        rentOn: !!(mcRentOnEl && mcRentOnEl.checked),
+        rent: Math.max(0, val('mcRent')) * 10000,
+        glassOn: isOn('mcGlassOn'), glass: Math.max(0, val('mcGlass')) * 10000, glassN: clampCount(val('mcGlassN')),
+        hearingOn: isOn('mcHearingOn'), hearing: Math.max(0, val('mcHearing')) * 10000,
+        postpartumOn: isOn('mcPostpartumOn'), postpartum: Math.max(0, val('mcPostpartum')) * 10000, births: clampCount(val('mcBirths')),
+        uniformOn: isOn('mcUniformOn'), uniform: Math.max(0, val('mcUniform')) * 10000, uniformN: clampCount(val('mcUniformN')),
+        academyOn: isOn('mcAcademyOn'), academy: Math.max(0, val('mcAcademy')) * 10000, academyN: clampCount(val('mcAcademyN')),
+        overseas: Math.max(0, val('mcOverseas')) * 10000, overseasN: clampCount(val('mcOverseasN')), overseasLevel: selectVal('mcOverseasLevel', 'k12'),
+        donationOn: isOn('mcDonationOn'), donation: Math.max(0, val('mcDonation')) * 10000, donationType: selectVal('mcDonationType', 'general'),
+        smeOn: isOn('mcSmeOn'), smeType: selectVal('mcSmeType', 'youth')
+      };
+      var extras = buildCheckerExtras(c);
+      var full = extend(inp, extras);
+      var baseInp = extend(inp, {
+        rent: 0, medExtra: 0, eduUniform: 0, eduUniformN: 0, eduAcademy: 0, eduAcademyN: 0,
+        eduOverseasK12: 0, eduOverseasK12N: 0, eduOverseasUniv: 0, eduOverseasUnivN: 0,
+        donation: 0, donationType: '', smeRate: 0
+      });
+      var r = computeTaxRefund(full);
+      var rBase = computeTaxRefund(baseInp);
+      var rUp = computeTaxRefund(extend(full, { noThreshold: true }));
+      var rBaseUp = computeTaxRefund(extend(baseInp, { noThreshold: true }));
+
       var refund = r.total >= 0;
       setText('tr-result-title', refund ? '2026년 귀속 예상 환급금 (소득세+지방소득세)' : '2026년 귀속 예상 추가납부 (소득세+지방소득세)');
       setText('trTotal', won(Math.abs(r.total)));
@@ -818,18 +1090,85 @@
       setText('trMedCredit', r.basis === 'A' ? won(r.medicalCredit) : won(0));
       setText('trEduCredit', r.basis === 'A' ? won(r.eduCredit) : won(0));
       setText('trRentCredit', r.basis === 'A' ? won(r.rentCredit) : won(0));
+      setText('trGiftCredit', won(r.giftCredit));
+      setText('trSmeCredit', won(r.smeCredit));
       setText('trStdCredit', won(r.stdCredit));
       setText('trDecided', won(r.decided));
       setText('trPaid', won(r.paid));
       setText('trFinal', wonSigned(r.diff));
       setText('trBasisNote', r.basis === 'A'
-        ? '특별소득공제(건강·장기요양·고용보험료)와 특별세액공제(보장성보험료·의료비·교육비)·월세액 세액공제를 적용하는 A안(결정세액 ' + won(r.detA) + ')이 표준세액공제 13만 원을 적용하는 B안(' + won(r.detB) + ')보다 유리해 A안으로 계산했습니다.'
+        ? '특별소득공제(건강·장기요양·고용보험료)와 특별세액공제(보장성보험료·의료비·교육비·기부금)·월세액 세액공제를 적용하는 A안(결정세액 ' + won(r.detA) + ')이 표준세액공제 13만 원을 적용하는 B안(' + won(r.detB) + ')보다 유리해 A안으로 계산했습니다.'
         : '표준세액공제 13만 원만 적용하는 B안(결정세액 ' + won(r.detB) + ')이 특별소득공제·특별세액공제·월세액 세액공제를 적용하는 A안(' + won(r.detA) + ')보다 유리해 B안으로 계산했습니다.');
+
+      // ── 누락 서류 8종 체커 표시 ──
+      var mc = computeMissingChecker(inp, c);
+      var onCount = 0, creditSum = 0;
+      ITEM_KEYS.forEach(function (pair) {
+        var it = mc.items[pair[0]], suf = pair[1];
+        var card = document.querySelector('.mc-card[data-mc="' + pair[0] + '"]');
+        if (card) card.classList.toggle('is-on', !!it.on);
+        var has = it.on && it.credit > 0;
+        setText('mc' + suf + 'Out', has ? '+' + won(Math.round(it.credit * 1.1)) : (it.on ? '0원' : '–'));
+        setText('mc' + suf + 'Label', has ? '예상 환급 증가(지방세 포함)' : (it.on ? '계산 결과 0원' : '체크하면 계산'));
+        setText('mc' + suf + 'Credit', has ? ((pair[0] === 'sme' ? '감면 ' : '세액공제 ') + won(it.credit)) : '');
+        setText('mc' + suf + 'Note', it.note || '');
+        if (it.on) { onCount += 1; creditSum += it.credit; }
+      });
+      var lo = Math.max(0, r.total - rBase.total);
+      var hi = Math.max(lo, rUp.total - rBaseUp.total);
+      setText('mcCount', onCount + '개');
+      setText('mcCreditSum', won(creditSum));
+      setText('mcCreditLocal', won(Math.round(creditSum * 1.1)));
+      setText('mcGrossOut', manwon(r.gross));
+      var mr = marginalRateOf(r.taxableBase);
+      setText('mcMarginal', Math.round(mr * 100) + '% + ' + (Math.round(mr * 1000) / 100) + '% = ' + (Math.round(mr * 1100) / 10) + '%');
+      if (onCount === 0) {
+        setText('mcRange', '0원');
+        setText('mcRangeSub', '항목을 체크하고 금액을 넣으면 예상 추가 환급이 계산됩니다');
+      } else if (hi > lo) {
+        setText('mcRange', '+' + won(lo) + ' ~ +' + won(hi));
+        setText('mcRangeSub', '소득세 + 지방소득세 · 위 계산기 결과에 자동 반영');
+      } else {
+        setText('mcRange', '+' + won(lo));
+        setText('mcRangeSub', '소득세 + 지방소득세 · 위 계산기 결과에 자동 반영');
+      }
+      var specialChecked = !!((c.rentOn && c.rent > 0) || (c.glassOn && c.glass > 0) || (c.hearingOn && c.hearing > 0) || (c.postpartumOn && c.postpartum > 0) || (c.uniformOn && c.uniform > 0) || (c.academyOn && (c.academy > 0 || c.overseas > 0)) || (c.donationOn && c.donation > 0 && c.donationType !== 'hometown' && c.donationType !== 'political'));
+      var exp = [];
+      if (onCount === 0) {
+        exp.push('항목을 체크하면 위 계산기 결과에 합산된 예상 추가 환급(소득세+지방소득세)이 여기에 표시됩니다.');
+      } else {
+        if (r.basis === 'B' && specialChecked) exp.push('표준세액공제 13만 원만 적용하는 B안이 더 유리해, 체크한 특별세액공제·월세액 세액공제는 반영되지 않았습니다.');
+        if (hi > lo) exp.push('최소는 지금 위 계산기의 의료비 입력값 기준(총급여 3% 문턱 반영), 최대는 다른 병원비·약값으로 3% 문턱을 이미 넘긴 경우입니다. 위 계산기의 의료비 칸에 간소화 병원비를 넣으면 범위가 좁혀집니다.');
+        if (r.gross > 80000000 && c.rentOn) exp.push('월세액 세액공제는 총급여 8,000만 원 이하만 받을 수 있습니다.');
+        if (hi < Math.round(creditSum * 1.1) - 1) exp.push('산출세액 한도·의료비 3% 문턱·표준세액공제 때문에 실제 증가액이 항목별 세액공제 합계(' + won(Math.round(creditSum * 1.1)) + ')보다 작습니다.');
+      }
+      exp.push('의료비는 실손보험금으로 돌려받은 금액을 뺀 본인 부담액만 넣으세요. 실제 환급액은 산출세액·기납부세액·회사 정산 방식에 따라 달라지는 참고용 추정치이며 세무 대리가 아닙니다.');
+      setText('mcExplain', exp.join(' '));
     }
 
+    if (trRentEl) {
+      setRentPair(trRentEl.value, trRentEl);
+      if (mcRentOnEl && num(trRentEl) > 0) mcRentOnEl.checked = true;
+    }
     bind(form, recalc);
   }
-
+  function initDday() {
+    var els = $$('[data-dday]');
+    if (!els.length) return;
+    var now = new Date();
+    var kstMs = now.getTime() + 9 * 3600 * 1000;
+    var todayStart = Math.floor(kstMs / 86400000) * 86400000;
+    els.forEach(function (el) {
+      var p = String(el.getAttribute('data-dday')).split('-');
+      var target = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+      var diff = Math.round((target - todayStart) / 86400000);
+      el.classList.remove('is-today');
+      el.classList.remove('is-past');
+      if (diff > 0) el.textContent = 'D-' + diff;
+      else if (diff === 0) { el.textContent = 'D-Day'; el.classList.add('is-today'); }
+      else { el.textContent = el.getAttribute('data-past') || '종료'; el.classList.add('is-past'); }
+    });
+  }
   var page = document.body.getAttribute('data-page');
   if (page === 'car-tax') initCarTax();
   if (page === 'card-deduction') initCardDeduction();
@@ -837,4 +1176,6 @@
   if (page === 'pension-isa') initPensionIsa();
   if (page === 'salary-2027') initSalary2027();
   if (page === 'tax-refund') initTaxRefund();
+  initDday();
+  window.__kmc = { computeTaxRefund: computeTaxRefund, computeMissingChecker: computeMissingChecker, buildCheckerExtras: buildCheckerExtras, marginalRateOf: marginalRateOf };
 })();
